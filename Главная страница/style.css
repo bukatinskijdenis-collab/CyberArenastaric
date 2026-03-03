@@ -222,6 +222,7 @@ section {
   z-index: 9999; /* чтобы было поверх всего */
   
 }
+
 html {
     scroll-behavior: smooth;
   }

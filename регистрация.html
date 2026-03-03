@@ -1,62 +1,83 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Регистрация</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            width: 300px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
-        button {
-            width: 100%;
-            padding: 10px;
-            background: #2196F3;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #1976D2;
-        }
-        a {
-            display: block;
-            margin-top: 15px;
-            text-decoration: none;
-            color: #2196F3;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Регистрация</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    background: #0F1115;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: linear-gradient(180deg, #4FA3FF, #2F80ED);
+    padding: 40px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(47,128,237,0.5);
+}
+
+h2 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: #2F80ED;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+}
+
+button:hover {
+    background: #E6F2FF;
+}
+
+a {
+    display: block;
+    margin-top: 20px;
+    font-size: 8px;
+    color: white;
+    text-decoration: none;
+}
+</style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2>Регистрация</h2>
+    <h2>РЕГИСТРАЦИЯ В АРЕНЕ</h2>
     <form>
-        <input type="email" placeholder="Введите почту" required>
-        <input type="password" placeholder="Придумайте пароль" required>
-        <button type="submit">Зарегистрироваться</button>
+        <input type="email" placeholder="EMAIL" required>
+        <input type="password" placeholder="ВВЕДИТЕ ПАРОЛЬ" required>
+        <button type="submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
     </form>
-    <a href="login.html"></a>
+    <a href="login.html">УЖЕ ЕСТЬ АККАУНТ?</a>
 </div>
 
 </body>
