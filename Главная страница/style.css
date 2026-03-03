@@ -11,7 +11,7 @@ scroll-behavior
 
 
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: 'Press Start 2P', sans-serif;
     background-color: #111;
     color: #fff;
     height: 100vh;
@@ -272,14 +272,36 @@ html {
 }
 .bottom-left-text {
   position: absolute; /* абсолютное позиционирование внутри контейнера */
-  bottom: 20px; /* отступ снизу */
+  bottom: 10px; /* отступ снизу */
+  left: 20px; /* отступ слева */
+  font-size: 20px;
+  font-weight: 600;
+  color:  #ffffffbb; /* цвет текста */
+    font-size: 40px; /* увеличьте размер текста по необходимости */
+  text-align: left; /* выравнивание по левому краю */
+  padding: 20px; 
+}
+.bottom-left-text1 {
+  position: absolute; /* абсолютное позиционирование внутри контейнера */
+  bottom: 10px; /* отступ снизу */
   left: 20px; /* отступ слева */
   font-size: 20px;
   font-weight: 600;
   color: #ffffff; /* цвет текста */
-    font-size: 60px; /* увеличьте размер текста по необходимости */
+    font-size: 40px; /* увеличьте размер текста по необходимости */
   text-align: left; /* выравнивание по левому краю */
-  padding: 40px; 
+  padding: 20px; 
+}
+.bottom-left-text2 {
+  position: absolute; /* абсолютное позиционирование внутри контейнера */
+  bottom: 10px; /* отступ снизу */
+  left: 20px; /* отступ слева */
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff; /* цвет текста */
+    font-size: 20px; /* увеличьте размер текста по необходимости */
+  text-align: left; /* выравнивание по левому краю */
+  padding: 20px; 
 }
 ::-webkit-scrollbar {
       width: 8px;
