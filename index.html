@@ -48,7 +48,7 @@ nav a {
 }
 
 nav a:hover {
-    color: #ff0000;
+    color: #2F80ED;
 }
 
 /* Секции */
@@ -118,7 +118,7 @@ section {
     transition: background-color 0.3s;
 }
 #menuIcon:hover {
-    background-color: rgb(255, 29, 29);
+    background-color: #2F80ED;
 }
 
 /* Полноэкранный раздел с видами авто */
@@ -248,7 +248,7 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    background:linear-gradient(rgb(122, 122, 122), rgb(164, 164, 164)); /* или любой другой фон */
+    background:linear-gradient(#0F1115,#0f1115cc); /* или любой другой фон */
     position: relative;
     padding: 20px;
 }
@@ -258,7 +258,18 @@ html {
     font-size: 280px;
     font-weight: bold;
     text-align: center;
-    background: linear-gradient(135deg, #676767, #c0c0c0, #7d7d7d, #ffffff);
+    background: #2f81edbb;
+    -webkit-background-clip: text; /* для Chrome, Safari, Opera */
+    background-clip: text; /* стандарт */
+    color: transparent; /* делаем текст прозрачным */
+    margin: 0;
+     overflow-x: hidden;
+}
+.ИТ-title1 {
+    font-size: 280px;
+    font-weight: bold;
+    text-align: center;
+    background: #ffffffcb;
     -webkit-background-clip: text; /* для Chrome, Safari, Opera */
     background-clip: text; /* стандарт */
     color: transparent; /* делаем текст прозрачным */
@@ -605,7 +616,8 @@ animation: moveRight 40s linear infinite;
 </head>
 <body> 
   <div id="section1" class="ИТ-header">
-    <h1  class="ИТ-title">ИТ.КИБЕР</h1>
+    <h1  class="ИТ-title">ИТ.</h1>
+    <h2  class="ИТ-title1">КИБЕР</h2>
 </div>
   <div class="bottom-left-text">СТАНЬ ЧАСТЬЮ<br> УМНОГО ГОРОДА<br> Управляй и учавствуй в кибер-аренах онлайн</div>
 
@@ -627,10 +639,11 @@ animation: moveRight 40s linear infinite;
 <nav>
 <ul>
   
-       <li><a href="#section1" class="header-link" data-target="section1">Главная</a></li>
-    <li><a href="#section2" class="header-link" data-target="section2">Услуги</a></li>
+    <li><a href="#section1" class="header-link" data-target="section1">Главная</a></li>
+    <li><a href="#section2" class="header-link" data-target="section2">Турниры</a></li>
     <li><a href="#section3" class="header-link" data-target="section3">Преимущества</a></li>
-        <li><a href="#section4" class="header-link" data-target="section4">Отзывы</a></li>
+    <li><a href="#section4" class="header-link" data-target="section4">Отзывы</a></li>
+
 </ul>
 </nav>
 
@@ -641,10 +654,10 @@ animation: moveRight 40s linear infinite;
 
 <section id="section2" style="background-color: #999; height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 20px;">
 <h2 style="color: #000000; text-align: center; font-size: 36px; font-weight: bold; margin-bottom: 40px; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); margin-top: 50px; ">
-Запускаем идеи — создаем будущее
+Ближайшие турниры
   </h2>
     <div style="position: absolute; top: 20px; left: 150px; font-weight: bold; font-size: 18px;margin-top: 20px;">
-    услуги
+    турниры
   </div>
   <!-- Категории услуг -->
   <div style="display: flex; flex-wrap: wrap; justify-content: space-around; margin-bottom: 50px; ">
