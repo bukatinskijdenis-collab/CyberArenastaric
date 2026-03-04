@@ -5,3 +5,4 @@ slots.forEach(slot => {
         slot.classList.toggle('active');
     });
 });
+

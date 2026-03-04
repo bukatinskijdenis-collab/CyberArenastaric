@@ -1,8 +1,10 @@
-body {
+html, body {
     margin: 0;
-    font-family: 'arial', cursive;
+    font-family: 'Arial';
     background: #0F1115;
     color: white;
+    overflow-x: hidden;
+    font-weight: 540;
 }
 
 header {
@@ -13,6 +15,7 @@ header {
 
 .logo {
     font-size: 12px;
+
 }
 
 .btn {
@@ -21,11 +24,12 @@ header {
     padding: 10px 15px;
     text-decoration: none;
     border-radius: 8px;
-    font-size: 10px;
+    font-size: 25px;
+    font-weight: 540;
 }
 
 .btn.small {
-    font-size: 8px;
+    font-size: 20px;
 }
 
 .hero {
@@ -36,12 +40,15 @@ header {
 }
 
 .hero-text h1 {
-    font-size: 24px;
+    font-size: 70px;
+    background: linear-gradient( 90deg, #ffffffe7 0%, #7d9dc8 40%, #4FA3FF 70%, #9ED0FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .hero-text p {
-    font-size: 12px;
-    line-height: 2;
+    font-size: 50px;
+    line-height: 1.2;
 }
 
 
@@ -118,4 +125,89 @@ textarea {
     .grid {
         grid-template-columns: repeat(2, 60px);
     }
+}
+
+.scrolling-container {
+  width: 100%;
+  overflow: hidden;
+  background-color:  #0F1115;
+  padding: 10px 0;
+  position: relative;
+}
+
+/* Внутренний контейнер с двойным содержимым для бесконечной прокрутки */
+.scrolling-wrapper {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 40s linear infinite;
+}
+
+/* Элементы внутри контейнера */
+.item {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 80px;
+  margin: 0 10px;
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 8px;
+  opacity: 1; /* Начинаем с прозрачности 0 */
+  transform: translateX(0); /* Начинаем чуть справа */
+  animation: slideIn 1s forwards;
+}
+
+.item1 {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 80px;
+  margin: 0 10px;
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 8px;
+  opacity: 1; /* Начинаем с прозрачности 0 */
+  transform: translateX(0px); /* Начинаем чуть справа */
+  animation: slideIn 1s forwards;
+
+}
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  background-color:  #0F1115;
+  padding: 10px 0;
+  position: relative;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+animation: moveRight 40s linear infinite;
+
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes moveRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.ghost {
+    width: 400px;
+    transform:translateX(150px);
 }
