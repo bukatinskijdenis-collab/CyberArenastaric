@@ -44,12 +44,6 @@ header {
     line-height: 2;
 }
 
-.ghost {
-    width: 200px;
-    height: 200px;
-    background: #2F80ED;
-    border-radius: 20px;
-}
 
 .profile {
     padding: 40px;
