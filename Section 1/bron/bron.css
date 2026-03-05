@@ -1,4 +1,5 @@
-* {
+
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -79,7 +80,63 @@
             font-size: 1.1rem;
         }
 
-        /* Статусное сообщение */
+        /* Панель управления */
+        .control-panel {
+            background: #141a24;
+            border: 1px solid #2a3341;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .date-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .date-selector label {
+            color: #b0bed0;
+        }
+
+        .date-selector input[type="date"] {
+            background: #1e2632;
+            border: 1px solid #2f3a4b;
+            border-radius: 2rem;
+            padding: 0.6rem 1.2rem;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            background: #1e2632;
+            padding: 0.3rem;
+            border-radius: 3rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: #9aa8b9;
+            padding: 0.5rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+
         .info-message {
             background: #1e2632;
             border-left: 4px solid #3b82f6;
@@ -89,166 +146,93 @@
             color: #b0bed0;
         }
 
-        /* Сетка мест */
-        .seats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .seat-card {
+        /* Таблица бронирования */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
             background: #141a24;
-            border: 1px solid #2a3341;
             border-radius: 1.5rem;
-            padding: 1.5rem 1rem;
+            overflow: hidden;
+            border: 1px solid #2a3341;
+        }
+
+        .schedule-table th {
+            background: #1e2632;
+            padding: 1rem;
+            font-weight: 600;
+            color: #b0bed0;
+            border-bottom: 1px solid #2a3341;
+        }
+
+        .schedule-table td {
+            padding: 0.8rem;
             text-align: center;
-            transition: 0.2s;
-            cursor: pointer;
-            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
-            position: relative;
+            border: 1px solid #2a3341;
         }
 
-        .seat-card.free:hover {
-            border-color: #3b82f6;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px -8px #3b82f6;
-        }
-
-        .seat-card.selected {
-            background: #1e3a5f;
-            border-color: #3b82f6;
-            transform: scale(1.02);
-            box-shadow: 0 0 20px #3b82f6;
-        }
-
-        .seat-card.booked-by-me {
-            background: #1e3a5f;
-            border-color: #3b82f6;
-            opacity: 0.9;
-        }
-
-        .seat-card.booked-by-me:hover {
-            border-color: #ef4444;
-            box-shadow: 0 0 20px #ef4444;
-        }
-
-        .seat-card.booked-by-other {
-            background: #4a1e2c;
-            border-color: #b91c1c;
-            cursor: not-allowed;
-            opacity: 0.8;
-        }
-
-        .seat-card.booked-by-other:hover {
-            border-color: #b91c1c;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .seat-number {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
+        .time-slot {
+            min-width: 60px;
         }
 
         .seat-label {
-            font-size: 1rem;
-            color: #9aa8b9;
-        }
-
-        .booking-details {
-            margin-top: 0.75rem;
-            font-size: 0.85rem;
-            color: #b0bed0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .booking-type {
             font-weight: 600;
+            color: white;
         }
 
-        .booking-time {
-            font-family: monospace;
+        .zone-badge {
+            display: inline-block;
+            font-size: 0.7rem;
             background: #1f2a37;
             padding: 0.2rem 0.5rem;
             border-radius: 20px;
-            display: inline-block;
-            margin-top: 0.25rem;
+            margin-left: 0.5rem;
+            color: #b0bed0;
         }
 
-        .status-badge {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 0.3rem 1rem;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .free .status-badge {
-            background: #1f2a37;
-            color: #b1c3d9;
-        }
-
-        .selected .status-badge {
-            background: #3b82f6;
-            color: white;
-        }
-
-        .booked-by-me .status-badge {
-            background: #3b82f6;
-            color: white;
-        }
-
-        .booked-by-other .status-badge {
-            background: #b91c1c;
-            color: white;
-        }
-
-        /* Панель действий */
-        .action-panel {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-top: 2.5rem;
-        }
-
-        .btn {
-            background: #1f2a37;
-            border: 1px solid #3a4659;
-            color: white;
-            padding: 0.8rem 2rem;
-            border-radius: 40px;
-            font-size: 1rem;
-            font-weight: 500;
+        /* Ячейки занятости */
+        .slot-free {
+            background: #1e2a3a;
+            color: #6b7a8f;
             cursor: pointer;
             transition: 0.2s;
         }
 
-        .btn-primary {
-            background: #3b82f6;
-            border-color: #3b82f6;
+        .slot-free:hover {
+            background: #2a3a50;
+            border: 1px solid #3b82f6;
         }
 
-        .btn-primary:hover {
-            background: #2563eb;
-            border-color: #2563eb;
+        .slot-cyber-mine {
+            background: #1e3a5f;
+            color: #90d0ff;
+            font-weight: 500;
+            border-left: 3px solid #3b82f6;
         }
 
-        .btn-primary:disabled {
-            background: #4b5563;
-            border-color: #4b5563;
-            cursor: not-allowed;
-            opacity: 0.5;
+        .slot-dev-mine {
+            background: #3a2b5f;
+            color: #c4a0ff;
+            font-weight: 500;
+            border-left: 3px solid #a855f7;
         }
 
-        .btn:hover {
-            background: #2b3b54;
-            border-color: #3b82f6;
+        .slot-cyber-other {
+            background: #4a1e2c;
+            color: #fca5a5;
+            font-weight: 500;
+            border-left: 3px solid #b91c1c;
+        }
+
+        .slot-dev-other {
+            background: #4a2c1e;
+            color: #fca5a5;
+            font-weight: 500;
+            border-left: 3px solid #b91c1c;
+        }
+
+        .slot-unavailable {
+            background: #1a1e26;
+            color: #3f4a5a;
         }
 
         /* Модальное окно */
@@ -346,21 +330,14 @@
             flex-wrap: wrap;
         }
 
-        .time-controls select, .time-controls input {
+        .time-controls select {
             background: #1e2632;
             border: 1px solid #2f3a4b;
             border-radius: 1rem;
             padding: 0.7rem 1rem;
             color: white;
             font-size: 1rem;
-        }
-
-        .time-controls input[type="time"] {
-            width: 140px;
-        }
-
-        .time-controls select {
-            width: 100px;
+            width: 120px;
         }
 
         .modal-buttons {
@@ -405,25 +382,60 @@
             margin-top: 0.5rem;
         }
 
-        @media (max-width: 700px) {
-            .header-container {
-                flex-direction: column;
-                text-align: center;
-            }
-            .main-nav {
-                justify-content: center;
-            }
-            .seats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .action-panel {
-                flex-direction: column;
-                align-items: stretch;
-            }
+        /* Кнопка сброса */
+        .reset-btn {
+            background: #1f2a37;
+            border: 1px solid #3a4659;
+            color: white;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1.5rem;
         }
 
-        @media (max-width: 400px) {
-            .seats-grid {
-                grid-template-columns: 1fr;
+        .reset-btn:hover {
+            background: #2b3b54;
+            border-color: #3b82f6;
+        }
+
+        /* Легенда */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            background: #1e2632;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #b0bed0;
+        }
+
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .color-free { background: #1e2a3a; border: 1px solid #3f4a5a; }
+        .color-cyber-mine { background: #1e3a5f; border-left: 3px solid #3b82f6; }
+        .color-dev-mine { background: #3a2b5f; border-left: 3px solid #a855f7; }
+        .color-cyber-other { background: #4a1e2c; border-left: 3px solid #b91c1c; }
+        .color-dev-other { background: #4a2c1e; border-left: 3px solid #b91c1c; }
+
+        @media (max-width: 900px) {
+            .schedule-table {
+                font-size: 0.8rem;
+            }
+            .time-slot {
+                min-width: 40px;
             }
         }
+    

@@ -1,14 +1,11 @@
- (function() {
+
+        (function() {
             // Константы
             const TOTAL_SEATS = 15;
-            const STORAGE_KEY = 'itmsk_bookings_v2';  // новая версия хранилища
+            const STORAGE_KEY = 'itmsk_bookings_v3';      // формат: { [date]: [ [ {userId, type, start, end}, ... ] ] }
             const USER_ID_KEY = 'itmsk_current_user';
-
-            // Типы мест
-            const PLACE_TYPES = {
-                CYBER: 'CyberPlace',
-                DEV: 'DevPlace'
-            };
+            const WORK_START = 9;  // 9:00
+            const WORK_END = 18;    // 18:00
 
             // ---------- Утилиты ----------
             function generateUserId() {
@@ -24,302 +21,304 @@
                 return userId;
             }
 
-            // Загрузить брони из localStorage (массив объектов или null)
-            function loadBookings() {
+            // Загрузить все брони из localStorage
+            function loadAllBookings() {
                 const stored = localStorage.getItem(STORAGE_KEY);
                 if (stored) {
                     try {
-                        const parsed = JSON.parse(stored);
-                        if (Array.isArray(parsed) && parsed.length === TOTAL_SEATS) {
-                            return parsed;
-                        }
+                        return JSON.parse(stored) || {};
                     } catch (e) {}
                 }
-                return new Array(TOTAL_SEATS).fill(null);
+                return {};
             }
 
-            function saveBookings(bookings) {
+            // Сохранить все брони
+            function saveAllBookings(bookings) {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
             }
 
-            // Проверка, есть ли у пользователя активная бронь (любая)
-            function userHasBooking(bookings, userId) {
-                return bookings.some(b => b && b.userId === userId);
+            // Получить брони для конкретной даты (массив из TOTAL_SEATS, каждый элемент - массив броней)
+            function getBookingsForDate(date) {
+                const all = loadAllBookings();
+                if (!all[date]) {
+                    // Инициализируем пустым массивом массивов
+                    all[date] = new Array(TOTAL_SEATS).fill().map(() => []);
+                }
+                return all[date];
+            }
+
+            // Сохранить брони для конкретной даты
+            function saveBookingsForDate(date, seatsBookings) {
+                const all = loadAllBookings();
+                all[date] = seatsBookings;
+                saveAllBookings(all);
+            }
+
+            // Проверить, есть ли у пользователя бронь на эту дату
+            function getUserBookingOnDate(date, userId) {
+                const seats = getBookingsForDate(date);
+                for (let seatIdx = 0; seatIdx < seats.length; seatIdx++) {
+                    const bookings = seats[seatIdx];
+                    const found = bookings.find(b => b.userId === userId);
+                    if (found) return { seatIdx, booking: found };
+                }
+                return null;
+            }
+
+            // Проверить, свободен ли интервал
+            function isIntervalFree(seatBookings, start, duration) {
+                const startHour = parseInt(start.split(':')[0]);
+                const endHour = startHour + duration;
+                for (let h = startHour; h < endHour; h++) {
+                    const timeStr = h.toString().padStart(2, '0') + ':00';
+                    if (seatBookings.some(b => b.start <= timeStr && b.end > timeStr)) {
+                        return false;
+                    }
+                }
+                return true;
             }
 
             // ---------- Состояние ----------
             let currentUserId = getCurrentUserId();
-            let selectedSeatIndex = null;          // индекс предварительно выбранного места
-            let globalBookings = loadBookings();    // массив: null или { userId, type, start, end } (start/end в формате "ЧЧ:ММ")
+            let currentDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+            let currentFilter = 'all'; // 'all', 'CyberPlace', 'DevPlace'
+            let selectedCell = null; // { seatIdx, hour }
 
             // Элементы DOM
-            const seatsGrid = document.getElementById('seats-grid');
+            const dateInput = document.getElementById('booking-date');
+            const filterBtns = document.querySelectorAll('.filter-btn');
             const infoMessage = document.getElementById('info-message');
-            const confirmBtn = document.getElementById('confirm-btn');
-            const resetDemoBtn = document.getElementById('reset-demo-btn');
+            const scheduleContainer = document.getElementById('schedule-container');
+            const resetBtn = document.getElementById('reset-demo-btn');
+
+            // Модальное окно
             const modalOverlay = document.getElementById('booking-modal');
             const closeModalBtn = document.getElementById('close-modal');
             const cancelModalBtn = document.getElementById('cancel-modal');
             const bookingForm = document.getElementById('booking-form');
-            const startTimeInput = document.getElementById('start-time');
-            const durationSelect = document.getElementById('duration');
-            const timeError = document.getElementById('time-error');
+            const modalDuration = document.getElementById('modal-duration');
+            const modalError = document.getElementById('modal-error');
 
-            // ---------- Функции для работы с временем ----------
-            function getCurrentHourRounded() {
-                const now = new Date();
-                const hours = now.getHours();
-                const minutes = now.getMinutes();
-                // Округляем до следующего часа, если осталось меньше 15 минут? Просто текущий час +1 если минуты >0? Для простоты используем текущий час +1, если минуты >0, иначе текущий час.
-                let hour = hours;
-                if (minutes > 0) {
-                    hour = hours + 1;
+            // ---------- Рендеринг таблицы ----------
+            function renderSchedule() {
+                const seatsBookings = getBookingsForDate(currentDate);
+                const userBookingInfo = getUserBookingOnDate(currentDate, currentUserId);
+
+                // Построить HTML таблицы
+                let html = '<table class="schedule-table">';
+
+                // Заголовок с часами
+                html += '<thead><tr><th>Место</th>';
+                for (let h = WORK_START; h < WORK_END; h++) {
+                    html += `<th class="time-slot">${h}:00</th>`;
                 }
-                return hour;
-            }
+                html += '</tr></thead>';
 
-            function formatTime(hour) {
-                return hour.toString().padStart(2, '0') + ':00';
-            }
+                // Тело: для каждого места
+                html += '<tbody>';
+                for (let seatIdx = 0; seatIdx < TOTAL_SEATS; seatIdx++) {
+                    const seatNumber = seatIdx + 1;
+                    // Определяем зону для фильтра (условно: места 1-8 Cyber, 9-15 Dev - для подсветки в фильтре)
+                    const seatZone = seatIdx < 8 ? 'CyberPlace' : 'DevPlace';
 
-            // Установить минимальное и максимальное время для input
-            function setStartTimeLimits() {
-                const minHour = getCurrentHourRounded();
-                const maxHour = 18; // не позже 18:00
-                const minTime = formatTime(minHour);
-                const maxTime = '18:00';
-                startTimeInput.min = minTime;
-                startTimeInput.max = maxTime;
-                // Устанавливаем значение по умолчанию (ближайшее допустимое)
-                if (!startTimeInput.value) {
-                    startTimeInput.value = minTime;
-                }
-            }
-
-            // Проверить, что время окончания не превышает 18:00 и длительность ≤4
-            function validateTime(start, duration) {
-                if (!start) return 'Укажите время начала';
-                const [hour, minute] = start.split(':').map(Number);
-                const endHour = hour + duration;
-                if (endHour > 18 || (endHour === 18 && minute > 0)) {
-                    return `Бронь не может заканчиваться после 18:00.`;
-                }
-                if (duration > 4) {
-                    return 'Максимальная длительность — 4 часа.';
-                }
-                return '';
-            }
-
-            // ---------- Рендеринг ----------
-            function getSeatClass(index) {
-                const booking = globalBookings[index];
-                if (booking && booking.userId === currentUserId) {
-                    return 'seat-card booked-by-me';
-                } else if (booking) {
-                    return 'seat-card booked-by-other';
-                } else if (selectedSeatIndex === index) {
-                    return 'seat-card selected';
-                } else {
-                    return 'seat-card free';
-                }
-            }
-
-            function getBadgeText(index) {
-                const booking = globalBookings[index];
-                if (booking && booking.userId === currentUserId) return 'Ваше место';
-                if (booking) return 'Занято';
-                if (selectedSeatIndex === index) return 'Выбрано';
-                return 'Свободно';
-            }
-
-            function renderSeats() {
-                let html = '';
-                for (let i = 0; i < TOTAL_SEATS; i++) {
-                    const booking = globalBookings[i];
-                    const seatNumber = i + 1;
-                    const seatClass = getSeatClass(i);
-                    const badgeText = getBadgeText(i);
-
-                    let detailsHtml = '';
-                    if (booking) {
-                        const typeSymbol = booking.type === PLACE_TYPES.CYBER ? '🎮' : '💻';
-                        detailsHtml = `
-                            <div class="booking-details">
-                                <div class="booking-type">${typeSymbol} ${booking.type}</div>
-                                <div class="booking-time">${booking.start}–${booking.end}</div>
-                            </div>
-                        `;
+                    // Если фильтр включен и не соответствует зоне места, скрываем строку
+                    if (currentFilter !== 'all' && currentFilter !== seatZone) {
+                        continue;
                     }
 
-                    html += `
-                        <div class="${seatClass}" data-seat-index="${i}">
-                            <div class="seat-number">${seatNumber}</div>
-                            <div class="seat-label">Место ${seatNumber}</div>
-                            ${detailsHtml}
-                            <div class="status-badge">${badgeText}</div>
-                        </div>
-                    `;
+                    html += '<tr>';
+                    html += `<td class="seat-label">Место ${seatNumber} <span class="zone-badge">${seatZone}</span></td>`;
+
+                    const seatBookings = seatsBookings[seatIdx] || [];
+
+                    for (let h = WORK_START; h < WORK_END; h++) {
+                        const timeStr = h.toString().padStart(2, '0') + ':00';
+                        // Ищем бронь, покрывающую этот час
+                        const booking = seatBookings.find(b => b.start <= timeStr && b.end > timeStr);
+                        let cellClass = 'slot-free';
+                        let cellText = '';
+
+                        if (booking) {
+                            const isMine = booking.userId === currentUserId;
+                            if (booking.type === 'CyberPlace') {
+                                cellClass = isMine ? 'slot-cyber-mine' : 'slot-cyber-other';
+                                cellText = 'Cyber';
+                            } else {
+                                cellClass = isMine ? 'slot-dev-mine' : 'slot-dev-other';
+                                cellText = 'Dev';
+                            }
+                        } else {
+                            cellClass = 'slot-free';
+                            cellText = '✓';
+                        }
+
+                        html += `<td class="${cellClass}" data-seat="${seatIdx}" data-hour="${h}">${cellText}</td>`;
+                    }
+                    html += '</tr>';
                 }
-                seatsGrid.innerHTML = html;
+                html += '</tbody></table>';
 
-                // Обновить кнопку подтверждения: активна, если есть выбранное место и оно свободно
-                const canConfirm = selectedSeatIndex !== null && globalBookings[selectedSeatIndex] === null;
-                confirmBtn.disabled = !canConfirm;
+                scheduleContainer.innerHTML = html;
 
-                updateInfoMessage();
-            }
-
-            function updateInfoMessage() {
-                const myBooking = globalBookings.find(b => b && b.userId === currentUserId);
-                if (myBooking) {
-                    infoMessage.textContent = `✅ Вы забронировали место №${globalBookings.indexOf(myBooking) + 1} (${myBooking.type}, ${myBooking.start}–${myBooking.end}). Чтобы отменить, нажмите на него.`;
-                } else if (selectedSeatIndex !== null) {
-                    infoMessage.textContent = `📍 Вы выбрали место №${selectedSeatIndex + 1}. Нажмите "Подтвердить бронь" для продолжения.`;
+                // Обновить информационное сообщение
+                if (userBookingInfo) {
+                    const b = userBookingInfo.booking;
+                    infoMessage.textContent = `✅ Вы забронировали место ${userBookingInfo.seatIdx + 1} (${b.type}, ${b.start}–${b.end}). Чтобы отменить, нажмите на свою бронь.`;
                 } else {
-                    infoMessage.textContent = '👆 Нажмите на свободное место, чтобы выбрать.';
+                    infoMessage.textContent = '👆 Нажмите на свободную ячейку, чтобы забронировать место.';
                 }
             }
 
-            // ---------- Обработчики кликов ----------
-            function handleSeatClick(e) {
-                const card = e.target.closest('.seat-card');
-                if (!card) return;
-                const index = parseInt(card.dataset.seatIndex, 10);
-                if (isNaN(index)) return;
+            // ---------- Обработчики ----------
+            function handleCellClick(e) {
+                const td = e.target.closest('td');
+                if (!td) return;
+                if (!td.dataset.seat || !td.dataset.hour) return; // может быть заголовок
 
-                const booking = globalBookings[index];
+                const seatIdx = parseInt(td.dataset.seat);
+                const hour = parseInt(td.dataset.hour);
+                const seatsBookings = getBookingsForDate(currentDate);
+                const seatBookings = seatsBookings[seatIdx] || [];
 
-                // Если место занято другим
-                if (booking && booking.userId !== currentUserId) {
-                    return;
+                // Определяем, есть ли бронь в этом часе
+                const timeStr = hour.toString().padStart(2, '0') + ':00';
+                const booking = seatBookings.find(b => b.start <= timeStr && b.end > timeStr);
+
+                if (booking) {
+                    // Есть бронь
+                    if (booking.userId === currentUserId) {
+                        // Своя бронь - предложить отменить
+                        if (confirm('Отменить вашу бронь на это место?')) {
+                            // Удаляем эту бронь из массива
+                            const newSeatBookings = seatBookings.filter(b => b.userId !== currentUserId);
+                            seatsBookings[seatIdx] = newSeatBookings;
+                            saveBookingsForDate(currentDate, seatsBookings);
+                            renderSchedule();
+                        }
+                    } else {
+                        // Чужая бронь - ничего не делаем
+                        alert('Это место занято другим пользователем.');
+                    }
+                } else {
+                    // Свободно - проверяем, нет ли у пользователя уже брони на эту дату
+                    const userBooking = getUserBookingOnDate(currentDate, currentUserId);
+                    if (userBooking) {
+                        alert(`У вас уже есть бронь на место ${userBooking.seatIdx + 1} (${userBooking.booking.start}–${userBooking.booking.end}). Отмените её, чтобы забронировать другое.`);
+                        return;
+                    }
+
+                    // Сохраняем выбранную ячейку и открываем модалку
+                    selectedCell = { seatIdx, hour };
+                    modalError.textContent = '';
+                    modalOverlay.classList.add('active');
                 }
-
-                // Если место занято текущим пользователем — отмена брони
-                if (booking && booking.userId === currentUserId) {
-                    // Снимаем бронь
-                    globalBookings[index] = null;
-                    saveBookings(globalBookings);
-                    selectedSeatIndex = null;
-                    renderSeats();
-                    return;
-                }
-
-                // Место свободное
-                // Проверяем, есть ли у пользователя уже бронь
-                if (userHasBooking(globalBookings, currentUserId)) {
-                    const myBookingIndex = globalBookings.findIndex(b => b && b.userId === currentUserId);
-                    infoMessage.textContent = `⚠️ У вас уже есть бронь места №${myBookingIndex + 1}. Отмените её, чтобы забронировать другое.`;
-                    return;
-                }
-
-                // Устанавливаем предварительный выбор
-                selectedSeatIndex = index;
-                renderSeats();
             }
 
-            // Открыть модалку после нажатия "Подтвердить"
-            function openBookingModal() {
-                if (selectedSeatIndex === null || globalBookings[selectedSeatIndex] !== null) return;
-
-                // Установить ограничения времени
-                setStartTimeLimits();
-                timeError.textContent = '';
-                modalOverlay.classList.add('active');
-            }
-
-            // Закрыть модалку без сохранения
-            function closeModal() {
-                modalOverlay.classList.remove('active');
-                // Сбрасывать selectedSeatIndex? Если пользователь передумал, лучше сбросить выбор, чтобы не висел синим.
-                // Но можно оставить, чтобы он мог снова нажать Подтвердить. Логичнее сбросить.
-                selectedSeatIndex = null;
-                renderSeats();
-            }
-
-            // Подтверждение брони с деталями
-            function confirmBookingWithDetails(e) {
+            // Подтверждение брони из модалки
+            function confirmBooking(e) {
                 e.preventDefault();
 
+                if (!selectedCell) return;
+
                 const type = document.querySelector('input[name="place-type"]:checked').value;
-                const start = startTimeInput.value;
-                const duration = parseInt(durationSelect.value, 10);
+                const duration = parseInt(modalDuration.value, 10);
+                const startHour = selectedCell.hour;
+                const endHour = startHour + duration;
 
-                // Валидация времени
-                const error = validateTime(start, duration);
-                if (error) {
-                    timeError.textContent = error;
+                // Проверка на выход за пределы рабочего дня
+                if (endHour > WORK_END) {
+                    modalError.textContent = `Бронь не может заканчиваться после ${WORK_END}:00.`;
                     return;
                 }
 
-                // Рассчитать время окончания
-                const [hour, minute] = start.split(':').map(Number);
-                const endHour = hour + duration;
-                const end = formatTime(endHour);
+                const seatsBookings = getBookingsForDate(currentDate);
+                const seatBookings = seatsBookings[selectedCell.seatIdx] || [];
 
-                // Проверить, не занято ли место уже (может измениться, пока модалка открыта)
-                if (globalBookings[selectedSeatIndex] !== null) {
-                    timeError.textContent = 'Это место уже занято. Обновите страницу.';
+                // Проверка, не появилась ли бронь в этом интервале (двойная проверка)
+                if (!isIntervalFree(seatBookings, startHour.toString().padStart(2, '0') + ':00', duration)) {
+                    modalError.textContent = 'Этот интервал уже занят. Обновите страницу.';
                     return;
                 }
 
-                // Проверить, нет ли у пользователя уже брони (на всякий случай)
-                if (userHasBooking(globalBookings, currentUserId)) {
-                    timeError.textContent = 'У вас уже есть активная бронь.';
+                // Проверка, нет ли у пользователя другой брони
+                if (getUserBookingOnDate(currentDate, currentUserId)) {
+                    modalError.textContent = 'У вас уже есть активная бронь.';
                     return;
                 }
 
-                // Сохраняем бронь
-                const bookingData = {
+                // Создаём бронь
+                const newBooking = {
                     userId: currentUserId,
                     type: type,
-                    start: start,
-                    end: end
+                    start: startHour.toString().padStart(2, '0') + ':00',
+                    end: endHour.toString().padStart(2, '0') + ':00'
                 };
-                globalBookings[selectedSeatIndex] = bookingData;
-                saveBookings(globalBookings);
 
-                // Сброс выбора и закрытие модалки
-                selectedSeatIndex = null;
+                seatBookings.push(newBooking);
+                seatsBookings[selectedCell.seatIdx] = seatBookings;
+                saveBookingsForDate(currentDate, seatsBookings);
+
+                // Закрыть модалку и обновить таблицу
                 modalOverlay.classList.remove('active');
-                renderSeats();
+                selectedCell = null;
+                renderSchedule();
             }
 
-            // Сброс всех броней (для демо)
-            function resetAllBookings() {
-                if (confirm('Сбросить все брони? Это действие нельзя отменить.')) {
-                    globalBookings = new Array(TOTAL_SEATS).fill(null);
-                    saveBookings(globalBookings);
-                    selectedSeatIndex = null;
-                    renderSeats();
+            function closeModal() {
+                modalOverlay.classList.remove('active');
+                selectedCell = null;
+            }
+
+            // Сброс всех броней на текущую дату
+            function resetBookings() {
+                if (confirm('Сбросить все брони на эту дату? Это действие нельзя отменить.')) {
+                    const all = loadAllBookings();
+                    all[currentDate] = new Array(TOTAL_SEATS).fill().map(() => []);
+                    saveAllBookings(all);
+                    renderSchedule();
                 }
+            }
+
+            // Смена даты
+            function changeDate() {
+                currentDate = dateInput.value;
+                renderSchedule();
+            }
+
+            // Смена фильтра
+            function setFilter(filter) {
+                currentFilter = filter;
+                filterBtns.forEach(btn => {
+                    const f = btn.dataset.filter;
+                    btn.classList.toggle('active', f === filter);
+                });
+                renderSchedule();
             }
 
             // Синхронизация между вкладками
             function storageListener(e) {
                 if (e.key === STORAGE_KEY) {
-                    const newBookings = loadBookings();
-                    globalBookings = newBookings;
-
-                    // Проверить, есть ли у текущего пользователя бронь
-                    const myBooking = globalBookings.find(b => b && b.userId === currentUserId);
-                    if (!myBooking) {
-                        // Если наша бронь исчезла, сбрасываем выбор
-                        selectedSeatIndex = null;
-                    } else {
-                        // Если бронь есть, но у нас был выбран какой-то индекс, сбрасываем его
-                        selectedSeatIndex = null;
-                    }
-                    renderSeats();
+                    renderSchedule();
                 }
             }
 
-            // ---------- Инициализация ----------
+            // Инициализация
             function init() {
-                renderSeats();
+                // Установить сегодняшнюю дату в input
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                currentDate = today;
 
-                seatsGrid.addEventListener('click', handleSeatClick);
-                confirmBtn.addEventListener('click', openBookingModal);
-                resetDemoBtn.addEventListener('click', resetAllBookings);
+                // Первый рендер
+                renderSchedule();
+
+                // Обработчики
+                scheduleContainer.addEventListener('click', handleCellClick);
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+                });
+                dateInput.addEventListener('change', changeDate);
+                resetBtn.addEventListener('click', resetBookings);
                 window.addEventListener('storage', storageListener);
 
                 // Модальное окно
@@ -328,7 +327,7 @@
                 modalOverlay.addEventListener('click', (e) => {
                     if (e.target === modalOverlay) closeModal();
                 });
-                bookingForm.addEventListener('submit', confirmBookingWithDetails);
+                bookingForm.addEventListener('submit', confirmBooking);
             }
 
             document.addEventListener('DOMContentLoaded', init);
