@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование мест · IT.Москва</title>
+    <link rel="stylesheet" href="bron.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/Section 1/index.html" class="logo">IT.Москва</a>
+            <nav class="main-nav">
+                <a href="/Section 1/index.html">Главная</a>
+                <a href="/Section 1/Бронь.html">Бронирование</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="booking-container">
+        <h1 class="page-title">Бронирование мест</h1>
+        <p class="subtitle">Выберите свободное место. После подтверждения укажите тип и время.</p>
+
+        <div class="info-message" id="info-message">Загрузка...</div>
+        <div class="seats-grid" id="seats-grid"></div>
+
+        <div class="action-panel">
+            <button class="btn btn-primary" id="confirm-btn" disabled>✅ Подтвердить бронь</button>
+            <button class="btn" id="reset-demo-btn">🔄 Сбросить все брони (демо)</button>
+        </div>
+    </main>
+
+    <!-- Модальное окно выбора типа и времени -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal">
+            <button class="close-btn" id="close-modal">&times;</button>
+            <h2>Детали бронирования</h2>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label>Тип места</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="place-type" value="CyberPlace" checked> CyberPlace (игровое)
+                        </label>
+                        <label>
+                            <input type="radio" name="place-type" value="DevPlace"> DevPlace (учебное)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Время начала</label>
+                    <div class="time-controls">
+                        <input type="time" id="start-time" step="3600" min="" max="18:00" value="">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Длительность (часов)</label>
+                    <div class="time-controls">
+                        <select id="duration">
+                            <option value="1">1 час</option>
+                            <option value="2" selected>2 часа</option>
+                            <option value="3">3 часа</option>
+                            <option value="4">4 часа</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div id="time-error" class="error-message"></div>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" id="cancel-modal">Отмена</button>
+                    <button type="submit" class="btn-save">Забронировать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
+    <script src="bron.js">
+       
+    </script>
+</body>
+</html>

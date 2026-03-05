@@ -1,0 +1,429 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0b0e14;
+            color: #eaeef2;
+            min-height: 100vh;
+        }
+
+        /* Шапка */
+        .main-header {
+            background: #141a24;
+            border-bottom: 1px solid #2a3341;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .main-nav a {
+            color: #9aa8b9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .main-nav a:hover {
+            color: white;
+        }
+
+        /* Основной контейнер */
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .subtitle {
+            color: #9aa8b9;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Статусное сообщение */
+        .info-message {
+            background: #1e2632;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            color: #b0bed0;
+        }
+
+        /* Сетка мест */
+        .seats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .seat-card {
+            background: #141a24;
+            border: 1px solid #2a3341;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: 0.2s;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .seat-card.free:hover {
+            border-color: #3b82f6;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -8px #3b82f6;
+        }
+
+        .seat-card.selected {
+            background: #1e3a5f;
+            border-color: #3b82f6;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px #3b82f6;
+        }
+
+        .seat-card.booked-by-me {
+            background: #1e3a5f;
+            border-color: #3b82f6;
+            opacity: 0.9;
+        }
+
+        .seat-card.booked-by-me:hover {
+            border-color: #ef4444;
+            box-shadow: 0 0 20px #ef4444;
+        }
+
+        .seat-card.booked-by-other {
+            background: #4a1e2c;
+            border-color: #b91c1c;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .seat-card.booked-by-other:hover {
+            border-color: #b91c1c;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .seat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .seat-label {
+            font-size: 1rem;
+            color: #9aa8b9;
+        }
+
+        .booking-details {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: #b0bed0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .booking-type {
+            font-weight: 600;
+        }
+
+        .booking-time {
+            font-family: monospace;
+            background: #1f2a37;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 0.25rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .free .status-badge {
+            background: #1f2a37;
+            color: #b1c3d9;
+        }
+
+        .selected .status-badge {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .booked-by-me .status-badge {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .booked-by-other .status-badge {
+            background: #b91c1c;
+            color: white;
+        }
+
+        /* Панель действий */
+        .action-panel {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            background: #1f2a37;
+            border: 1px solid #3a4659;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:disabled {
+            background: #4b5563;
+            border-color: #4b5563;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .btn:hover {
+            background: #2b3b54;
+            border-color: #3b82f6;
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: #141a24;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #3b82f6;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.7);
+            transform: scale(0.9);
+            transition: 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .modal .close-btn {
+            float: right;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: #9aa8b9;
+            cursor: pointer;
+        }
+
+        .modal .close-btn:hover {
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #b0bed0;
+            font-weight: 500;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            font-weight: normal;
+        }
+
+        .radio-group input[type="radio"] {
+            accent-color: #3b82f6;
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .time-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .time-controls select, .time-controls input {
+            background: #1e2632;
+            border: 1px solid #2f3a4b;
+            border-radius: 1rem;
+            padding: 0.7rem 1rem;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .time-controls input[type="time"] {
+            width: 140px;
+        }
+
+        .time-controls select {
+            width: 100px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-buttons button {
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-save {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #2563eb;
+        }
+
+        .btn-cancel {
+            background: #1f2a37;
+            color: #b0bed0;
+            border: 1px solid #3a4659;
+        }
+
+        .btn-cancel:hover {
+            background: #2b3b54;
+            color: white;
+        }
+
+        .error-message {
+            color: #f87171;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 700px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav {
+                justify-content: center;
+            }
+            .seats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .action-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .seats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
