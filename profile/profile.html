@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль студента · Киберклуб IT-колледжа</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="Section 1/index.html" class="logo">IT.Москва</a>
+            <nav class="main-nav">
+                <a href="Section 1/index.html">Главная</a>
+                <a href="Section 1/Бронь.html">Бронирование</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контейнер профиля (содержимое из предыдущих примеров) -->
+    <div class="profile-container">
+        <!-- Шапка профиля пользователя -->
+        <div class="profile-header">
+            <div class="avatar" id="profile-avatar">АК</div>
+            <div class="info">
+                <h1 id="profile-name">Анна Кузнецова</h1>
+                <div class="group" id="profile-group">
+                    <span>Группа: П-21, 3 курс</span>
+                    <i>Backend-разработчик</i>
+                </div>
+                <div class="contact-row" id="profile-contacts">
+                    <span>📧 anna.kuznetsova@edu.it-college.ru</span>
+                    <span>📱 +7 (999) 123-45-67</span>
+                    <span>💬 @anna_dev</span>
+                </div>
+            </div>
+            <button class="settings-btn" id="open-edit-modal">⚙️ Настройки</button>
+        </div>
+
+        <!-- Вкладки профиля -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="overview">Обзор</button>
+            <button class="tab-btn" data-tab="projects">Проекты</button>
+            <button class="tab-btn" data-tab="achievements">Достижения</button>
+            <button class="tab-btn" data-tab="friends">Друзья</button>
+            <button class="tab-btn" data-tab="bookings">Бронирования</button>
+        </div>
+
+        <!-- Контент вкладок -->
+        <div class="tab-content">
+            <!-- Обзор -->
+            <div class="tab-pane active" id="overview">
+                <h2 style="margin-bottom: 1rem;">О себе</h2>
+                <p id="profile-bio" style="color: #b0bed0; max-width: 700px;">Люблю писать на Python и изучать нейросети. Участник хакатонов, в свободное время играю в стратегии. В клубе чаще всего занимаюсь в DevLab и VR-зоне.</p>
+                
+                <h2 style="margin: 2rem 0 1rem;">Активность</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>🕒 Часов в клубе</h3>
+                        <p style="font-size: 2rem; font-weight: 600; color: #3b82f6;">127</p>
+                        <p>За последний месяц: 34 ч</p>
+                    </div>
+                    <div class="card">
+                        <h3>📁 Проектов</h3>
+                        <p style="font-size: 2rem; font-weight: 600; color: #a855f7;">8</p>
+                        <p>Из них 3 учебных, 5 личных</p>
+                    </div>
+                    <div class="card">
+                        <h3>🏆 Достижения</h3>
+                        <p style="font-size: 2rem; font-weight: 600; color: #f59e0b;">12</p>
+                        <p>Включая "Хакатонщик" и "Наставник"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Проекты -->
+            <div class="tab-pane" id="projects">
+                <h2 style="margin-bottom: 1rem;">Мои проекты</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Telegram-бот для расписания</h3>
+                        <p>Python, Aiogram, PostgreSQL. Бот помогает студентам получать расписание и домашние задания.</p>
+                        <span class="badge">🔗 github.com/anna/bot</span>
+                    </div>
+                    <div class="card">
+                        <h3>Визуализация алгоритмов</h3>
+                        <p>JavaScript, React. Интерактивные примеры сортировки и поиска.</p>
+                        <span class="badge">🔗 anna.dev/algo</span>
+                    </div>
+                    <div class="card">
+                        <h3>Киберспортивный трекер</h3>
+                        <p>PHP, Laravel, Vue. Командный проект на хакатоне — отслеживание статистики игроков.</p>
+                        <span class="badge">🔗 gitlab.com/team/tracker</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Достижения -->
+            <div class="tab-pane" id="achievements">
+                <h2 style="margin-bottom: 1rem;">Бейджи и награды</h2>
+                <div class="card-grid">
+                    <div class="card"><h3>🏅 Хакатонщик</h3><p>Участие в осеннем хакатоне 2025 с проектом "Киберспортивный трекер".</p></div>
+                    <div class="card"><h3>📘 Наставник</h3><p>Помощь первокурсникам в освоении Python — 3 человека успешно сдали лабы.</p></div>
+                    <div class="card"><h3>⚡ Житель клуба</h3><p>Более 100 часов в учебных зонах клуба.</p></div>
+                    <div class="card"><h3>🎮 Мастер стратегий</h3><p>Победа в турнире по StarCraft II (март 2026).</p></div>
+                </div>
+            </div>
+
+            <!-- Друзья -->
+            <div class="tab-pane" id="friends">
+                <h2 style="margin-bottom: 1rem;">Друзья (8)</h2>
+                <div style="max-width: 600px;">
+                    <div class="friend-item"><div class="friend-avatar">ДМ</div><div class="friend-info"><h4>Дмитрий Морозов</h4><p>Группа П-21 · Сейчас в VR-зоне</p></div></div>
+                    <div class="friend-item"><div class="friend-avatar">ЕК</div><div class="friend-info"><h4>Екатерина Соколова</h4><p>Группа П-22 · Был(а) 10 мин назад</p></div></div>
+                    <div class="friend-item"><div class="friend-avatar">АЛ</div><div class="friend-info"><h4>Алексей Лебедев</h4><p>Группа П-20 · Играет в CS2</p></div></div>
+                </div>
+            </div>
+
+            <!-- Бронирования -->
+            <div class="tab-pane" id="bookings">
+                <h2 style="margin-bottom: 1rem;">Мои бронирования</h2>
+                <div class="booking-item"><div><strong>DevLab (место 12)</strong><div class="booking-date">12 мая 2026, 14:00–16:00</div></div><span class="booking-zone">Учебная зона</span></div>
+                <div class="booking-item"><div><strong>VR-зона (место 3)</strong><div class="booking-date">14 мая 2026, 18:00–19:30</div></div><span class="booking-zone">VR</span></div>
+                <div class="booking-item"><div><strong>Игровая станция #7</strong><div class="booking-date">15 мая 2026, 20:00–23:00</div></div><span class="booking-zone">Игровая</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно редактирования профиля -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal">
+            <button class="close-btn" id="close-modal">&times;</button>
+            <h2>Редактировать профиль</h2>
+            <form id="edit-form">
+                <div class="avatar-edit">
+                    <div class="avatar-preview" id="avatar-preview">АК</div>
+                    <input type="text" id="avatar-initials" placeholder="Инициалы (например, АК)" maxlength="2" value="АК">
+                </div>
+
+                <div class="form-group">
+                    <label>Имя и фамилия</label>
+                    <input type="text" id="edit-fullname" value="Анна Кузнецова">
+                </div>
+
+                <div class="form-group">
+                    <label>Группа</label>
+                    <input type="text" id="edit-group" value="П-21">
+                </div>
+
+                <div class="form-group">
+                    <label>Курс</label>
+                    <select id="edit-course">
+                        <option value="1">1 курс</option>
+                        <option value="2">2 курс</option>
+                        <option value="3" selected>3 курс</option>
+                        <option value="4">4 курс</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Специализация (тег)</label>
+                    <input type="text" id="edit-specialization" value="Backend-разработчик">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="edit-email" value="anna.kuznetsova@edu.it-college.ru">
+                </div>
+
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="edit-phone" value="+7 (999) 123-45-67">
+                </div>
+
+                <div class="form-group">
+                    <label>Telegram (без @)</label>
+                    <input type="text" id="edit-telegram" value="anna_dev">
+                </div>
+
+                <div class="form-group">
+                    <label>О себе</label>
+                    <textarea id="edit-bio">Люблю писать на Python и изучать нейросети. Участник хакатонов, в свободное время играю в стратегии. В клубе чаще всего занимаюсь в DevLab и VR-зоне.</textarea>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" id="cancel-edit">Отмена</button>
+                    <button type="submit" class="btn-save">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
+    <script src="profile.js"></script>
+</body>
+</html>
