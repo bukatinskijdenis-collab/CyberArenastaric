@@ -11,6 +11,7 @@
             color: #eaeef2;
             min-height: 100vh;
         }
+        
 
         /* --- Шапка сайта --- */
         .main-header {
@@ -467,3 +468,19 @@
             background: #2b3b54;
             color: white;
         }
+
+        .slot {
+    background: #2a3443;
+    color: white;
+    border: none;
+    padding: 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.slot.booked {
+    background: #555;
+    color: #999;
+    cursor: not-allowed;
+}

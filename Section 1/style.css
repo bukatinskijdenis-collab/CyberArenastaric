@@ -10,10 +10,14 @@ html, body {
 header {
     display: flex;
     justify-content: space-between;
-    padding: 20px;
+    padding: 10px;
 }
  
-
+.photo {
+    position: relative;
+    max-width: 25%;
+    height: auto;
+}
 .logo {
     font-size: 12px;
 
@@ -31,6 +35,7 @@ header {
 
 .btn.small {
     font-size: 20px;
+    width: auto;
 }
 
 .hero {
@@ -86,16 +91,36 @@ textarea {
 
 .booking {
     padding: 40px;
-    text-align: center;
+    text-align: center; 
+
 }
 
-.grid {
+.grid1 {
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    gap: 15px;
+    justify-content: left;
+    margin-top: 100px;
+    gap: 15px;
+
+}
+.grid2 {
     display: grid;
     grid-template-columns: repeat(4, 60px);
     gap: 15px;
     justify-content: center;
-    margin-top: 30px;
+    margin-top: -205px;
+    gap: 15px;
 }
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    gap: 15px;
+    justify-content: right;
+    margin-top: -285px;
+    gap: 15px;
+}
+
 
 .slot {
     background: #2F80ED;
@@ -123,10 +148,39 @@ textarea {
         margin-top: 30px;
     }
 
-    .grid {
+    .grid1 {
         grid-template-columns: repeat(2, 60px);
     }
 }
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ghost {
+        margin-top: 30px;
+    }
+
+    .grid2 {
+        grid-template-columns: repeat(2, 60px);
+    }
+}
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ghost {
+        margin-top: 30px;
+    }
+
+    .grid3 {
+        grid-template-columns: repeat(2, 60px);
+    }
+}
+
 
 .scrolling-container {
   width: 100%;
@@ -211,4 +265,77 @@ animation: moveRight 40s linear infinite;
 .ghost {
     width: 400px;
     transform:translateX(150px);
+}
+
+.logo1 {
+    width: 400px;
+    transform:translateX(150px);
+    margin-right: 1000px;
+}
+
+
+ .main-nav1 {
+            display: flex;
+            gap: 15px;
+
+        }
+
+        .main-nav1 a {
+            color: #9aa8b9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .main-nav1 a:hover {
+            color: white;
+        }
+                .main-header1 {
+            background: #141a24;
+            border-bottom: 1px solid #2a3341;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .header-container1 {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+
+        .modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #1b232f;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+}
+
+.modal button {
+  margin: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
 }
