@@ -262,18 +262,28 @@ animation: moveRight 40s linear infinite;
     transform:translateX(150px);
 }
 
-.logo1 {
-    width: 400px;
-    transform:translateX(150px);
-    margin-right: 1000px;
+
+
+
+.main-header1{
+    width:100%;
 }
 
+.header-container1{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+}
 
- .main-nav1 {
-            display: flex;
-            gap: 15px;
+.logo1{
+    height:35px;
+}
 
-        }
+.main-nav1{
+    display:flex;
+    gap:20px;
+}
 
         .main-nav1 a {
             color: #9aa8b9;
@@ -286,23 +296,9 @@ animation: moveRight 40s linear infinite;
         .main-nav1 a:hover {
             color: white;
         }
-                .main-header1 {
-            background: #141a24;
-            border-bottom: 1px solid #2a3341;
-            padding: 1rem 0;
-            margin-bottom: 2rem;
-        }
 
-        .header-container1 {
-            max-width: 1500px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
+
+
 
 
         .modal {
