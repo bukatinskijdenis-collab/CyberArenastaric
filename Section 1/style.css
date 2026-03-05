@@ -12,12 +12,45 @@ header {
     justify-content: space-between;
     padding: 10px;
 }
- 
-.photo {
+     .main-header1{
+    width:100%;
+}
+
+.header-container1{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+}
+
+.logo1{
+    height:35px;
+}
+
+.main-nav1{
+    display:flex;
+    gap:20px;
+}
+
+        .main-nav1 a {
+            color: #9aa8b9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .main-nav1 a:hover {
+            color: white;
+        }
+
+    .photo {
     position: relative;
     max-width: 25%;
     height: auto;
+
 }
+
 .logo {
     font-size: 12px;
 
