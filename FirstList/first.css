@@ -250,7 +250,7 @@ textarea {
   transform: translateX(0); /* Начинаем чуть справа */
   animation: slideIn 1s forwards;
       background:#2b2b2b;
-    padding:8px 15px;
+    padding:2px 8px;
     border-radius:10px;
     transition: all 0.3s ease;
     cursor:pointer;
@@ -277,7 +277,7 @@ textarea {
   transform: translateX(0px); /* Начинаем чуть справа */
   animation: slideIn 1s forwards;
   transition: all 0.3s ease;
-    padding:8px 15px;
+    padding:2px 8px;
 
 }
 
