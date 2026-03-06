@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рейтинг групп · IT.Москва</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0b0e14;
+            color: #eaeef2;
+            min-height: 100vh;
+        }
+
+        /* Шапка */
+        .main-header {
+            background: #141a24;
+            border-bottom: 1px solid #2a3341;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .main-nav a {
+            color: #9aa8b9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .main-nav a:hover {
+            color: white;
+        }
+
+        /* Основной контейнер */
+        .rating-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .subtitle {
+            color: #9aa8b9;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Панель фильтров */
+        .filter-panel {
+            background: #141a24;
+            border: 1px solid #2a3341;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .course-filter {
+            display: flex;
+            gap: 0.5rem;
+            background: #1e2632;
+            padding: 0.3rem;
+            border-radius: 3rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: #9aa8b9;
+            padding: 0.5rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .sort-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sort-selector label {
+            color: #b0bed0;
+        }
+
+        .sort-selector select {
+            background: #1e2632;
+            border: 1px solid #2f3a4b;
+            border-radius: 2rem;
+            padding: 0.6rem 1.2rem;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Сетка групп */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .group-card {
+            background: #141a24;
+            border: 1px solid #2a3341;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: 0.2s;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .group-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -8px #3b82f6;
+        }
+
+        .group-card.top-1 {
+            border: 2px solid gold;
+            box-shadow: 0 0 20px gold;
+        }
+
+        .group-card.top-2 {
+            border: 2px solid silver;
+            box-shadow: 0 0 15px silver;
+        }
+
+        .group-card.top-3 {
+            border: 2px solid #cd7f32;
+            box-shadow: 0 0 15px #cd7f32;
+        }
+
+        .group-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .group-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .group-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .group-info .course {
+            color: #9aa8b9;
+            font-size: 0.9rem;
+        }
+
+        .group-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.2rem 0;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .stat-label {
+            color: #b0bed0;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: white;
+        }
+
+        .stat-value.highlight {
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+
+        .group-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2a3341;
+        }
+
+        .rank {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #9aa8b9;
+        }
+
+        .rank.top-1 { color: gold; }
+        .rank.top-2 { color: silver; }
+        .rank.top-3 { color: #cd7f32; }
+
+        .badge-count {
+            background: #1f2a37;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #b1c3d9;
+        }
+
+        /* Кнопка обновления */
+        .refresh-btn {
+            background: #1f2a37;
+            border: 1px solid #3a4659;
+            color: white;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 2rem 0 1rem;
+        }
+
+        .refresh-btn:hover {
+            background: #2b3b54;
+            border-color: #3b82f6;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav {
+                justify-content: center;
+            }
+            .filter-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .course-filter {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="../Section 1/index.html" class="logo">IT.Москва</a>
+            <nav class="main-nav">
+                <a href="../Section 1/index.html">Главная</a>
+                <a href="../Section 1/Бронь.html">Бронирование</a>
+                <a href="/profile/profile.html">Профиль</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="rating-container">
+        <h1 class="page-title">Рейтинг групп и потоков</h1>
+        <p class="subtitle">Соревнование между учебными группами за звание самой активной.</p>
+
+        <div class="filter-panel">
+            <div class="course-filter" id="course-filter">
+                <button class="filter-btn active" data-course="all">Все курсы</button>
+                <button class="filter-btn" data-course="1">1 курс</button>
+                <button class="filter-btn" data-course="2">2 курс</button>
+                <button class="filter-btn" data-course="3">3 курс</button>
+                <button class="filter-btn" data-course="4">4 курс</button>
+            </div>
+            <div class="sort-selector">
+                <label for="sort-by">Сортировка:</label>
+                <select id="sort-by">
+                    <option value="rating">По рейтингу</option>
+                    <option value="hours">По часам в клубе</option>
+                    <option value="projects">По проектам</option>
+                    <option value="badges">По достижениям</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Контейнер для карточек групп -->
+        <div id="groups-container" class="groups-grid"></div>
+
+        <!-- Кнопка для обновления/генерации данных (для демо) -->
+        <button class="refresh-btn" id="refresh-data">🔄 Обновить данные</button>
+    </main>
+
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
+    <script>
+        (function() {
+            // ---------- Генерация демо-данных групп ----------
+            // В реальном проекте здесь будет загрузка из API или localStorage
+            const GROUPS = [
+                { name: 'П-21', course: 3, baseHours: 245, baseProjects: 12, baseBadges: 8 },
+                { name: 'П-22', course: 3, baseHours: 210, baseProjects: 9, baseBadges: 6 },
+                { name: 'ИС-21', course: 3, baseHours: 190, baseProjects: 7, baseBadges: 5 },
+                { name: 'ИС-22', course: 3, baseHours: 170, baseProjects: 6, baseBadges: 4 },
+                { name: 'П-11', course: 1, baseHours: 80, baseProjects: 3, baseBadges: 2 },
+                { name: 'П-12', course: 1, baseHours: 65, baseProjects: 2, baseBadges: 1 },
+                { name: 'ИС-11', course: 1, baseHours: 55, baseProjects: 1, baseBadges: 1 },
+                { name: 'П-31', course: 4, baseHours: 310, baseProjects: 15, baseBadges: 12 },
+                { name: 'П-32', course: 4, baseHours: 290, baseProjects: 13, baseBadges: 10 },
+                { name: 'ИС-31', course: 4, baseHours: 270, baseProjects: 11, baseBadges: 9 },
+                { name: 'П-41', course: 2, baseHours: 150, baseProjects: 5, baseBadges: 4 },
+                { name: 'ИС-41', course: 2, baseHours: 130, baseProjects: 4, baseBadges: 3 },
+            ];
+
+            // Веса для расчёта рейтинга
+            const WEIGHTS = {
+                hours: 0.5,
+                projects: 2,
+                badges: 1
+            };
+
+            // Текущие значения фильтра и сортировки
+            let currentCourse = 'all';
+            let currentSort = 'rating';
+
+            // Элементы DOM
+            const groupsContainer = document.getElementById('groups-container');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const sortSelect = document.getElementById('sort-by');
+            const refreshBtn = document.getElementById('refresh-data');
+
+            // Функция генерации случайных отклонений (чтобы данные немного менялись при обновлении)
+            function generateGroups() {
+                return GROUPS.map(g => ({
+                    ...g,
+                    hours: g.baseHours + Math.floor(Math.random() * 30 - 10),
+                    projects: g.baseProjects + Math.floor(Math.random() * 4 - 1),
+                    badges: g.baseBadges + Math.floor(Math.random() * 3 - 1)
+                })).map(g => ({
+                    ...g,
+                    hours: Math.max(0, g.hours),
+                    projects: Math.max(0, g.projects),
+                    badges: Math.max(0, g.badges)
+                }));
+            }
+
+            // Вычисление рейтинга для группы
+            function computeRating(group) {
+                return group.hours * WEIGHTS.hours + group.projects * WEIGHTS.projects + group.badges * WEIGHTS.badges;
+            }
+
+            // Получение иконки курса
+            function getCourseName(course) {
+                const names = ['', 'I', 'II', 'III', 'IV'];
+                return names[course] || course;
+            }
+
+            // Рендеринг карточек
+            function renderGroups(groups) {
+                // Применяем фильтр по курсу
+                let filtered = groups;
+                if (currentCourse !== 'all') {
+                    filtered = groups.filter(g => g.course === parseInt(currentCourse));
+                }
+
+                // Сортируем
+                const sorted = [...filtered].sort((a, b) => {
+                    if (currentSort === 'rating') {
+                        return computeRating(b) - computeRating(a);
+                    } else if (currentSort === 'hours') {
+                        return b.hours - a.hours;
+                    } else if (currentSort === 'projects') {
+                        return b.projects - a.projects;
+                    } else if (currentSort === 'badges') {
+                        return b.badges - a.badges;
+                    }
+                    return 0;
+                });
+
+                if (sorted.length === 0) {
+                    groupsContainer.innerHTML = '<p style="color: #9aa8b9; text-align: center;">Нет групп для отображения</p>';
+                    return;
+                }
+
+                let html = '';
+                sorted.forEach((group, index) => {
+                    const rank = index + 1;
+                    const rating = computeRating(group).toFixed(1);
+                    let rankClass = '';
+                    if (rank === 1) rankClass = 'top-1';
+                    else if (rank === 2) rankClass = 'top-2';
+                    else if (rank === 3) rankClass = 'top-3';
+
+                    // Определяем инициалы для аватара
+                    const initials = group.name.split('-')[0]; // первая часть до дефиса
+
+                    html += `
+                        <div class="group-card ${rankClass}">
+                            <div class="group-header">
+                                <div class="group-avatar">${initials}</div>
+                                <div class="group-info">
+                                    <h3>${group.name}</h3>
+                                    <div class="course">${getCourseName(group.course)} курс</div>
+                                </div>
+                            </div>
+                            <div class="group-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Часы в клубе</span>
+                                    <span class="stat-value">${group.hours}</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Проекты</span>
+                                    <span class="stat-value">${group.projects}</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Достижения</span>
+                                    <span class="stat-value">${group.badges}</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Рейтинг</span>
+                                    <span class="stat-value highlight">${rating}</span>
+                                </div>
+                            </div>
+                            <div class="group-footer">
+                                <span class="rank ${rankClass}">#${rank}</span>
+                                <span class="badge-count">${group.badges} бейджей</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                groupsContainer.innerHTML = html;
+            }
+
+            // Загрузка и отображение данных
+            function loadAndRender() {
+                // В реальном проекте здесь был бы fetch
+                const groups = generateGroups();
+                renderGroups(groups);
+            }
+
+            // Обработчики фильтров
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCourse = btn.dataset.course;
+                    loadAndRender();
+                });
+            });
+
+            // Обработчик сортировки
+            sortSelect.addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                loadAndRender();
+            });
+
+            // Обновление данных (демо-режим)
+            refreshBtn.addEventListener('click', loadAndRender);
+
+            // Инициализация
+            loadAndRender();
+        })();
+    </script>
+</body>
+</html>

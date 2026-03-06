@@ -12,8 +12,7 @@
             min-height: 100vh;
         }
 
-        /* Шапка */
-        .main-header {
+         .main-header {
             background: #141a24;
             border-bottom: 1px solid #2a3341;
             padding: 1rem 0;
@@ -35,7 +34,7 @@
             font-size: 1.8rem;
             font-weight: 700;
             text-decoration: none;
-            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            background: linear-gradient(15deg, #3b82f6, #2f00ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -56,7 +55,6 @@
         .main-nav a:hover {
             color: white;
         }
-
         /* Основной контейнер */
         .booking-container {
             max-width: 1200px;
