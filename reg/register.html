@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<title>Вход</title>
 
-<!-- Подключение Press Start 2P -->
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
 <style>
 body {
@@ -72,13 +71,16 @@ a {
 <body>
 
 <div class="container">
-    <h2>ВСТУПАЙ В БОЙ</h2>
+    <h2>РЕГИСТРАЦИЯ В АРЕНЕ</h2>
     <form>
-        <input type="email" placeholder="EMAIL" required>
-        <input type="password" placeholder="ПАРОЛЬ" required>
-        <button type="submit">ВОЙТИ</button>
+        <input type="text" placeholder="ИМЯ" required class="name">
+        <input type="email" placeholder="EMAIL" required class="email">
+        <input type="password" placeholder="ПАРОЛЬ" required class="password">
+        <button type="button" class="submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+        <h3 class="correct"></h3>
     </form>
-    <a href="/регистрация/register.html">НЕТ АККАУНТА?</a>
+    <a href="../log/login.html">УЖЕ ЕСТЬ АККАУНТ?</a>
+
 </div>
 
 </body>

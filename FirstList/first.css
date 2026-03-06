@@ -1,0 +1,370 @@
+html, body {
+    margin: 0;
+    font-family: 'Arial';
+    background: #0F1115;
+    color: white;
+    overflow-x: hidden;
+    font-weight: 540;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+     .main-header1{
+    width:100%;
+}
+
+.header-container1{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+}
+
+.logo1{
+    height:35px;
+}
+
+.main-nav1{
+    display:flex;
+    gap:20px;
+}
+
+        .main-nav1 a {
+            color: #9aa8b9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .main-nav1 a:hover {
+            color: white;
+        }
+
+    .photo {
+    position: relative;
+    max-width: 25%;
+    height: auto;
+
+}
+
+.logo {
+    font-size: 12px;
+
+}
+
+.btn {
+    background: #2F80ED;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 25px;
+    font-weight: 540;
+}
+
+.btn.small {
+    font-size: 20px;
+    width: auto;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+}
+
+.hero-text h1 {
+    font-size: 70px;
+    background: linear-gradient( 90deg, #ffffffe7 0%, #7d9dc8 40%, #4FA3FF 70%, #9ED0FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+    font-size: 50px;
+    line-height: 1.2;
+}
+
+
+.profile {
+    padding: 40px;
+    text-align: center;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    background: #2F80ED;
+    border-radius: 50%;
+    margin: 20px auto;
+}
+
+textarea {
+    width: 90%;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-family: inherit;
+}
+
+.tags span {
+    background: #2F80ED;
+    padding: 8px;
+    margin: 5px;
+    display: inline-block;
+    border-radius: 10px;
+    font-size: 8px;
+}
+
+.booking {
+    padding: 40px;
+    text-align: center; 
+
+}
+
+.grid1 {
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    gap: 15px;
+    justify-content: left;
+    margin-top: 100px;
+    gap: 15px;
+
+}
+.grid2 {
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    gap: 15px;
+    justify-content: center;
+    margin-top: -205px;
+    gap: 15px;
+}
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    gap: 15px;
+    justify-content: right;
+    margin-top: -285px;
+    gap: 15px;
+}
+
+
+.slot {
+    background: #2F80ED;
+    border: none;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.slot.active {
+    background: white;
+    color: #2F80ED;
+}
+
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ghost {
+        margin-top: 30px;
+    }
+
+    .grid1 {
+        grid-template-columns: repeat(2, 60px);
+    }
+}
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ghost {
+        margin-top: 30px;
+    }
+
+    .grid2 {
+        grid-template-columns: repeat(2, 60px);
+    }
+}
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ghost {
+        margin-top: 30px;
+    }
+
+    .grid3 {
+        grid-template-columns: repeat(2, 60px);
+    }
+}
+
+
+.scrolling-container {
+  width: 100%;
+  overflow: hidden;
+  background-color:  #0F1115;
+  padding: 10px 0;
+  position: relative;
+}
+
+/* Внутренний контейнер с двойным содержимым для бесконечной прокрутки */
+.scrolling-wrapper {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 40s linear infinite;
+}
+
+/* Элементы внутри контейнера */
+.item {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 80px;
+  margin: 0 10px;
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 8px;
+  opacity: 1; /* Начинаем с прозрачности 0 */
+  transform: translateX(0); /* Начинаем чуть справа */
+  animation: slideIn 1s forwards;
+}
+
+.item1 {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 80px;
+  margin: 0 10px;
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 8px;
+  opacity: 1; /* Начинаем с прозрачности 0 */
+  transform: translateX(0px); /* Начинаем чуть справа */
+  animation: slideIn 1s forwards;
+
+}
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  background-color:  #0F1115;
+  padding: 10px 0;
+  position: relative;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+animation: moveRight 40s linear infinite;
+
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes moveRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.ghost {
+    width: 400px;
+    transform:translateX(150px);
+}
+
+
+
+
+.main-header1{
+    width:100%;
+}
+
+.header-container1{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+}
+
+.logo1{
+    height:35px;
+}
+
+.main-nav1{
+    display:flex;
+    gap:20px;
+}
+
+        .main-nav1 a {
+            color: #9aa8b9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .main-nav1 a:hover {
+            color: white;
+        }
+
+
+
+
+
+        .modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #1b232f;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+}
+
+.modal button {
+  margin: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
